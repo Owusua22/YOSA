@@ -636,41 +636,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 6. Our Leadership & Governance (Board of Governors) */}
-        <section id="leadership" className="section bg-[#f4f4f4]">
-          <div className="wrap">
-            <div className="mb-12 grid gap-8 lg:grid-cols-2 lg:items-end">
-              <div>
-                <Title label="Our Leadership & Governance">YOSA Board of Governors</Title>
-                <p className="mt-4 text-sm text-gray-600">
-                  Founded by Dr. Astonishment Mapurisa in 2015, the organisation operates with a clear governance framework aligned to partner and stakeholder expectations.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-white p-6 shadow-sm">
-                <strong className="mb-3 block text-sm font-bold text-ink">Accountability is reinforced through:</strong>
-                <div className="grid grid-cols-1 gap-2 text-xs text-gray-600 sm:grid-cols-2">
-                  <span className="flex items-center gap-2"><Check size={14} className="text-orange" /> Regular reporting</span>
-                  <span className="flex items-center gap-2"><Check size={14} className="text-orange" /> Partner-aligned data presentation</span>
-                  <span className="flex items-center gap-2"><Check size={14} className="text-orange" /> Programme monitoring systems</span>
-                  <span className="flex items-center gap-2"><Check size={14} className="text-orange" /> Transparent outcome communication</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
-              {BOARD.map((m) => (
-                <article key={m.name} className="rounded-2xl bg-white p-6 text-center shadow-sm transition hover:-translate-y-1">
-                  <div className="mx-auto mb-4 grid size-20 place-items-center rounded-full bg-orange/15 text-xl font-extrabold text-orange">
-                    {m.initials}
-                  </div>
-                  <h3 className="text-base font-bold leading-snug text-ink">{m.name}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-gray-500">{m.role}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* 7. Volunteer / Partner */}
         <section id="volunteer" className="section">
           <div className="mx-auto w-[94%] rounded-3xl bg-[#f4f4f4] py-16">
