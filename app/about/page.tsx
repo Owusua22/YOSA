@@ -83,30 +83,54 @@ export default function AboutPage() {
         <section className="section">
           <div className="wrap grid items-center gap-14 md:grid-cols-2">
             <div className="relative mx-auto w-full max-w-[520px]">
-              <svg viewBox="0 0 520 480" className="block h-auto w-full" role="img" aria-label="YOSA team and learners">
+              <svg viewBox="0 0 540 500" className="block h-auto w-full" role="img" aria-label="YOSA team and learners">
                 <defs>
-                  <clipPath id="yosa-about-heart-clip">
-                    <path d="M260,452 C260,452 24,310 24,158 C24,78 86,20 162,20 C208,20 244,44 260,78 C276,44 312,20 358,20 C434,20 496,78 496,158 C496,310 260,452 260,452 Z" />
+                  <clipPath id="yosa-heart-clip">
+                    <path d="M280,445 C280,445 55,310 55,165 C55,88 115,32 188,32 C232,32 265,55 280,88 C295,55 328,32 372,32 C445,32 505,88 505,165 C505,310 280,445 280,445 Z" />
+                  </clipPath>
+                  <clipPath id="yosa-inset-circle">
+                    <circle cx="178" cy="175" r="76" />
                   </clipPath>
                 </defs>
-                <ellipse cx="110" cy="360" rx="95" ry="62" transform="rotate(-24 110 360)" fill="#f8b49b" opacity="0.55" />
-                <image
-                  href="/photos/team.jpg"
-                  x="0"
-                  y="0"
-                  width="520"
-                  height="480"
-                  preserveAspectRatio="xMidYMid slice"
-                  clipPath="url(#yosa-about-heart-clip)"
+                {/* Soft peach/pink paint splash behind bottom-left */}
+                <path
+                  d="M12,275 C35,330 85,365 145,390 C190,410 235,435 265,470 C210,485 130,475 75,430 C25,388 2,325 12,275 Z"
+                  fill="#EFBDBF"
+                  opacity="0.75"
                 />
+                {/* Main heart photo */}
+                <image
+                  href="/photos/library/img-1405.jpg"
+                  x="50"
+                  y="28"
+                  width="460"
+                  height="425"
+                  preserveAspectRatio="xMidYMid slice"
+                  clipPath="url(#yosa-heart-clip)"
+                />
+                {/* Orange ribbon & 10+ Years Of Impact badge clipped inside heart */}
+                <g clipPath="url(#yosa-heart-clip)">
+                  <path
+                    d="M85,205 C85,115 155,65 235,105 C285,130 335,105 385,65 C445,20 510,75 495,145 C475,200 390,210 330,175 C270,140 235,235 260,365 L215,435 C150,360 85,295 85,205 Z"
+                    fill="#F15822"
+                  />
+                  <image
+                    href="/photos/library/img-1384.jpg"
+                    x="100"
+                    y="98"
+                    width="156"
+                    height="156"
+                    preserveAspectRatio="xMidYMid slice"
+                    clipPath="url(#yosa-inset-circle)"
+                  />
+                  <text x="415" y="132" textAnchor="middle" fill="#ffffff" fontSize="34" fontWeight="800">
+                    10+
+                  </text>
+                  <text x="415" y="156" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="600">
+                    Years Of Impact
+                  </text>
+                </g>
               </svg>
-              <div className="absolute -left-3 -top-3 size-32 overflow-hidden rounded-full border-[6px] border-orange bg-white shadow-xl">
-                <img src="/photos/library/img-1384.jpg" alt="YOSA learners" className="h-full w-full object-cover" />
-              </div>
-              <div className="absolute -right-2 bottom-4 flex items-center gap-2.5 rounded-full bg-orange px-5 py-3 text-white shadow-xl">
-                <strong className="text-2xl font-extrabold leading-none">10+</strong>
-                <span className="max-w-[82px] text-xs font-semibold leading-tight">Years Of Impact</span>
-              </div>
             </div>
 
             <div>
