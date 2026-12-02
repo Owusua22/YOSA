@@ -267,23 +267,30 @@ export default function AboutPage() {
         </section>
 
         {/* 6. Full-Width CTA Banner */}
-        <section className="relative overflow-hidden bg-ink py-24 text-center text-white">
+        <section className="relative overflow-hidden bg-ink py-28 text-center text-white">
           <img
-            src="/photos/impact.jpg"
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover opacity-30"
+            src="/photos/library/img-1611.jpg"
+            alt="YOSA learners"
+            className="absolute inset-0 h-full w-full object-cover object-center"
           />
-          <div className="wrap relative z-10">
+          <div className="absolute inset-0 bg-black/50" />
+          <svg
+            viewBox="0 0 180 260"
+            className="pointer-events-none absolute -left-4 top-1/2 h-56 w-40 -translate-y-1/2 text-orange opacity-90"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0,20 C45,10 90,45 120,90 C150,135 165,180 130,225 C95,260 35,245 0,220 Z" />
+          </svg>
+          <div className="wrap relative z-10 max-w-2xl">
             <div className="flex justify-center">
-              <span className="eyebrow">Start Supporting Young People</span>
+              <span className="eyebrow text-orange">Support Young Change Agents</span>
             </div>
-            <h2 className="heading mx-auto max-w-2xl text-white">
-              Children &amp; Youth Need Your Partnership Today
-            </h2>
-            <div className="mt-8">
+            <h2 className="heading text-white">Children &amp; Youth Need Your Partnership Today</h2>
+            <div className="mt-7">
               <Link
-                href="/#contact"
-                className="inline-flex items-center gap-3 rounded-full border border-orange bg-orange p-1.5 pr-5 text-xs font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-orange/90"
+                href="/contact"
+                className="inline-flex items-center gap-3 rounded-full border border-orange bg-orange p-1.5 pr-6 text-xs font-extrabold text-white transition hover:bg-orange/90"
               >
                 <span className="grid size-8 place-items-center rounded-full bg-white text-orange">
                   <ChevronsRight size={16} />
@@ -292,6 +299,15 @@ export default function AboutPage() {
               </Link>
             </div>
           </div>
+          <svg
+            viewBox="0 0 1440 48"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute bottom-0 left-0 h-8 w-full text-white"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0,48 L0,24 Q36,0 72,24 T144,24 T216,24 T288,24 T360,24 T432,24 T504,24 T576,24 T648,24 T720,24 T792,24 T864,24 T936,24 T1008,24 T1080,24 T1152,24 T1224,24 T1296,24 T1368,24 T1440,24 L1440,48 Z" />
+          </svg>
         </section>
 
         {/* 7. Testimonials */}
