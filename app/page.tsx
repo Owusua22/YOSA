@@ -192,7 +192,7 @@ export default function Home() {
             <button type="button" aria-label="Open search" onClick={() => setSearch(true)}>
               <Search size={19} />
             </button>
-            <Button href="#contact" className="hidden sm:inline-flex">
+            <Button href="/contact" className="hidden sm:inline-flex">
               Partner With Us
             </Button>
             <button type="button" className="lg:hidden" aria-label="Open navigation" onClick={() => setMobile(true)}>
@@ -264,7 +264,7 @@ export default function Home() {
                 YOSA applies a holistic Positive Youth Development model rooted in the 6C framework, Competence, Confidence, Connection, Character, Care and Contribution, to create lasting ripple effects within school communities.
               </p>
               <div className="flex flex-wrap items-center gap-7">
-                <Button href="#contact">Partner With Us</Button>
+                <Button href="/contact">Partner With Us</Button>
                 <Donors />
               </div>
               <img
@@ -513,7 +513,7 @@ export default function Home() {
                   <span>160+ University Acceptances</span>
                   <span>10 Partner Schools</span>
                 </div>
-                <Button href="#contact" light>
+                <Button href="/contact" light>
                   Partner With Us
                 </Button>
               </div>
