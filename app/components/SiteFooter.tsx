@@ -50,11 +50,11 @@ export function SiteFooter() {
           <div className="mb-6 h-0.5 w-16 bg-orange" />
           {[
             ['About Us', '/about'],
-            ['Our Programmes', '/#causes'],
-            ['Our Impact', '/#impact'],
+            ['Our Programmes', '/programmes'],
+            ['Our Impact', '/impact'],
             ['Impact Gallery', '/gallery'],
             ['Newsletters', '/newsletters'],
-            ['Contact Us', '/#contact'],
+            ['Contact Us', '/contact'],
           ].map(([t, h]) => (
             <Link href={h} key={t} className="mb-3 flex items-center gap-2 text-xs text-white/70 hover:text-orange">
               <ArrowRight size={12} />

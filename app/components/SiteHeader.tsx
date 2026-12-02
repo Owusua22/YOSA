@@ -6,11 +6,11 @@ import { ChevronsRight, Menu, X } from 'lucide-react';
 const NAV = [
   ['Home', '/'],
   ['About Us', '/about'],
-  ['Programmes', '/#causes'],
-  ['Our Impact', '/#impact'],
+  ['Programmes', '/programmes'],
+  ['Our Impact', '/impact'],
   ['Gallery', '/gallery'],
   ['Newsletters', '/newsletters'],
-  ['Contact', '/#contact'],
+  ['Contact', '/contact'],
 ] as const;
 
 export function SiteHeader() {
