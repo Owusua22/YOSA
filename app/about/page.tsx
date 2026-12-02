@@ -1,0 +1,339 @@
+import Link from 'next/link';
+import {
+  Check,
+  ChevronsRight,
+  Gift,
+  HandHeart,
+  Heart,
+  Phone,
+  Quote,
+  Star,
+  Users,
+} from 'lucide-react';
+import { SiteHeader } from '../components/SiteHeader';
+import { SiteFooter } from '../components/SiteFooter';
+import { testimonials } from '../content';
+
+export const metadata = {
+  title: 'About Us | YOSA',
+  description:
+    'Learn about Youth Opportunities South Africa (YOSA), our history since 2015, our 6C Positive Youth Development model, and our Board of Governors.',
+};
+
+const BOARD = [
+  { name: 'Dr Astonishment Mapurisa', role: 'YOSA Founder', initials: 'AM' },
+  {
+    name: 'Prof Thobeka S Nkomo',
+    role: 'Associate Professor of Social Work at University of the Witwatersrand',
+    initials: 'TN',
+  },
+  {
+    name: 'Garth Smith',
+    role: 'Executive Leader | Business Transformation | Technology | Financial Services',
+    initials: 'GS',
+  },
+  {
+    name: 'Susy James',
+    role: 'Former Qantas Airways staff member who is a long-time friend of YOSA',
+    initials: 'SJ',
+  },
+  {
+    name: 'Brolin Castellino',
+    role: 'Qantas Airline Pilot and Fintech Entrepreneur',
+    initials: 'BC',
+  },
+  {
+    name: 'Jennifer van Oerle (Chairperson)',
+    role: 'Chief Operating Officer, Discovery Invest',
+    initials: 'JO',
+  },
+  {
+    name: 'Vusi Mashiloane',
+    role: 'Board of Governors Member',
+    initials: 'VM',
+  },
+];
+
+export default function AboutPage() {
+  return (
+    <>
+      <SiteHeader />
+
+      <main>
+        {/* 1. Page Banner */}
+        <section className="relative overflow-hidden bg-ink py-24 text-center text-white">
+          <img
+            src="/photos/hero.jpg"
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover opacity-25"
+          />
+          <div className="wrap relative z-10">
+            <h1 className="heading text-white">About Us</h1>
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2 text-xs font-semibold">
+              <Link href="/" className="hover:text-orange">
+                Home
+              </Link>
+              <span>»</span>
+              <span className="text-orange">About Us</span>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Heart-Shaped About Section */}
+        <section className="section">
+          <div className="wrap grid items-center gap-14 md:grid-cols-2">
+            <div className="relative mx-auto w-full max-w-[520px]">
+              <svg viewBox="0 0 520 480" className="block h-auto w-full" role="img" aria-label="YOSA team and learners">
+                <defs>
+                  <clipPath id="yosa-about-heart-clip">
+                    <path d="M260,452 C260,452 24,310 24,158 C24,78 86,20 162,20 C208,20 244,44 260,78 C276,44 312,20 358,20 C434,20 496,78 496,158 C496,310 260,452 260,452 Z" />
+                  </clipPath>
+                </defs>
+                <ellipse cx="110" cy="360" rx="95" ry="62" transform="rotate(-24 110 360)" fill="#f8b49b" opacity="0.55" />
+                <image
+                  href="/photos/team.jpg"
+                  x="0"
+                  y="0"
+                  width="520"
+                  height="480"
+                  preserveAspectRatio="xMidYMid slice"
+                  clipPath="url(#yosa-about-heart-clip)"
+                />
+              </svg>
+              <div className="absolute -left-3 -top-3 size-32 overflow-hidden rounded-full border-[6px] border-orange bg-white shadow-xl">
+                <img src="/photos/library/img-1384.jpg" alt="YOSA learners" className="h-full w-full object-cover" />
+              </div>
+              <div className="absolute -right-2 bottom-4 flex items-center gap-2.5 rounded-full bg-orange px-5 py-3 text-white shadow-xl">
+                <strong className="text-2xl font-extrabold leading-none">10+</strong>
+                <span className="max-w-[82px] text-xs font-semibold leading-tight">Years Of Impact</span>
+              </div>
+            </div>
+
+            <div>
+              <div className="eyebrow">About YOSA</div>
+              <h2 className="heading">Cultivating School Communities Where Young People Thrive</h2>
+              <p className="mb-4 mt-5 text-sm text-gray-600">
+                YOSA exists to cultivate school communities where young people are equipped to realise their potential and become agents of positive change. By embedding psychosocial support, leadership development, academic enrichment and family engagement directly into partner schools and the YOSA Centre, we strengthen the environments that shape young people.
+              </p>
+              <p className="mb-6 text-sm text-gray-600">
+                We are driven by the conviction that meaningful transformation occurs when education, wellbeing and character development are intentionally aligned.
+              </p>
+              <div className="mb-7 flex flex-wrap items-center gap-5">
+                <div>
+                  <h3 className="mb-3 flex items-center gap-3 text-xl font-bold">
+                    <span className="grid size-11 place-items-center rounded-2xl bg-orange text-white">
+                      <Heart />
+                    </span>
+                    The YOSA Model &amp; 6C Framework
+                  </h3>
+                  <p className="flex items-center gap-2 text-xs">
+                    <Check size={15} className="text-orange" /> Competence, Confidence, Connection, Character, Care &amp; Contribution
+                  </p>
+                </div>
+                <img src="/photos/library/img-1593.jpg" className="h-16 w-48 rounded-full object-cover" alt="YOSA facilitators" />
+              </div>
+              <div className="flex flex-wrap items-center gap-7">
+                <Link
+                  href="/#contact"
+                  className="inline-flex items-center gap-3 rounded-full border border-orange bg-orange p-1.5 pr-5 text-xs font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-orange/90"
+                >
+                  <span className="grid size-8 place-items-center rounded-full bg-white text-orange">
+                    <ChevronsRight size={16} />
+                  </span>
+                  Partner With Us
+                </Link>
+                <div className="flex items-center gap-3">
+                  <span className="grid size-11 place-items-center rounded-full border">
+                    <Phone size={18} />
+                  </span>
+                  <div className="text-xs">
+                    <p className="text-gray-500">Call Any Time</p>
+                    <a href="tel:+27630712093" className="font-extrabold">
+                      +27 63 071 2093
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. 4-Circle Reach Stats with Hover Image Reveal */}
+        <section className="section bg-ink pattern">
+          <div className="wrap grid grid-cols-2 gap-5 md:grid-cols-4">
+            {[
+              [Users, '7,000+', 'People directly supported', '/photos/library/img-1384.jpg'],
+              [HandHeart, '10', 'Soweto junior & high schools', '/photos/library/img-1611.jpg'],
+              [Gift, '150', 'Children in after-school care', '/photos/library/img-1405.jpg'],
+              [Heart, '13', 'Child-headed households', '/photos/library/img-1692.jpg'],
+            ].map(([IconComp, n, t, img]: any) => (
+              <div
+                key={n}
+                className="group relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-full border border-white/20 p-4 text-white transition hover:border-orange"
+              >
+                <img
+                  src={img}
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-300 group-hover:opacity-100"
+                />
+                <div className="absolute inset-0 bg-ink/65 opacity-0 transition duration-300 group-hover:opacity-100" />
+                <div className="relative z-10 flex flex-col items-center">
+                  <IconComp size={42} strokeWidth={1.3} />
+                  <strong className="my-4 font-heading text-4xl">{n}</strong>
+                  <span className="text-center text-[11px]">{t}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. Our Organization History */}
+        <section className="section bg-ink pt-0 text-white pattern">
+          <div className="wrap">
+            <div className="mb-10 flex flex-wrap items-center justify-between gap-6">
+              <div>
+                <div className="eyebrow">Our Organization History</div>
+                <h2 className="heading text-white">YOSA: Changing the world; one person at a time</h2>
+              </div>
+              <Link
+                href="/newsletters"
+                className="inline-flex items-center gap-3 rounded-full border border-orange bg-orange p-1.5 pr-5 text-xs font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-orange/90"
+              >
+                <span className="grid size-8 place-items-center rounded-full bg-white text-orange">
+                  <ChevronsRight size={16} />
+                </span>
+                Reports &amp; Newsletters
+              </Link>
+            </div>
+
+            <div className="grid items-center gap-8 rounded-3xl bg-white p-6 text-ink md:grid-cols-[0.95fr_1.05fr] md:p-10">
+              <img
+                src="/photos/careers-visit.jpg"
+                alt="YOSA learners and facilitators"
+                className="aspect-[4/3] w-full rounded-2xl object-cover"
+              />
+              <div>
+                <h3 className="text-2xl font-bold">Our History &amp; Purpose</h3>
+                <p className="mt-4 text-sm text-gray-600">
+                  Founded by Dr. Astonishment Mapurisa in 2015, Youth Opportunities South Africa (YOSA) began with a clear commitment: to walk alongside learners in under-resourced Soweto schools and address the root causes of behavioural risk, academic disengagement, and poverty.
+                </p>
+                <p className="mt-4 text-sm text-gray-600">
+                  Through long-term partnerships with 10 Soweto schools, families, and community leaders, YOSA has grown into a structured Positive Youth Development organisation reaching over 7,000 learners with academic support, psychosocial care, and digital skills.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Our Leadership & Governance (Board of Governors) */}
+        <section id="leadership" className="section bg-[#f4f4f4]">
+          <div className="wrap">
+            <div className="mb-12 grid gap-8 lg:grid-cols-2 lg:items-end">
+              <div>
+                <div className="eyebrow">Our Leadership &amp; Governance</div>
+                <h2 className="heading">YOSA Board of Governors</h2>
+                <p className="mt-4 text-sm text-gray-600">
+                  Leadership is committed to structured oversight and evidence-based delivery, operating with a clear governance framework aligned to partner and stakeholder expectations.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white p-6 shadow-sm">
+                <strong className="mb-3 block text-sm font-bold text-ink">Accountability is reinforced through:</strong>
+                <div className="grid grid-cols-1 gap-2 text-xs text-gray-600 sm:grid-cols-2">
+                  <span className="flex items-center gap-2"><Check size={14} className="text-orange" /> Regular reporting</span>
+                  <span className="flex items-center gap-2"><Check size={14} className="text-orange" /> Partner-aligned data presentation</span>
+                  <span className="flex items-center gap-2"><Check size={14} className="text-orange" /> Programme monitoring systems</span>
+                  <span className="flex items-center gap-2"><Check size={14} className="text-orange" /> Transparent outcome communication</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+              {BOARD.map((m, i) => (
+                <article
+                  key={m.name}
+                  className={`rounded-2xl bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 ${
+                    i % 2 === 0 ? 'lg:translate-y-4' : ''
+                  }`}
+                >
+                  <div className="mx-auto mb-4 grid size-20 place-items-center rounded-full bg-orange/15 text-xl font-extrabold text-orange">
+                    {m.initials}
+                  </div>
+                  <h3 className="text-base font-bold leading-snug text-ink">{m.name}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-gray-500">{m.role}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Full-Width CTA Banner */}
+        <section className="relative overflow-hidden bg-ink py-24 text-center text-white">
+          <img
+            src="/photos/impact.jpg"
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover opacity-30"
+          />
+          <div className="wrap relative z-10">
+            <div className="flex justify-center">
+              <span className="eyebrow">Start Supporting Young People</span>
+            </div>
+            <h2 className="heading mx-auto max-w-2xl text-white">
+              Children &amp; Youth Need Your Partnership Today
+            </h2>
+            <div className="mt-8">
+              <Link
+                href="/#contact"
+                className="inline-flex items-center gap-3 rounded-full border border-orange bg-orange p-1.5 pr-5 text-xs font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-orange/90"
+              >
+                <span className="grid size-8 place-items-center rounded-full bg-white text-orange">
+                  <ChevronsRight size={16} />
+                </span>
+                Partner With Us
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. Testimonials */}
+        <section className="section bg-[#f4f4f4]">
+          <div className="wrap">
+            <div className="mx-auto mb-10 max-w-lg text-center">
+              <div className="flex justify-center">
+                <span className="eyebrow">Testimonials</span>
+              </div>
+              <h2 className="heading">What People Say About Us</h2>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2">
+              {testimonials
+                .filter((t) => !t.pending)
+                .map((t, n) => (
+                  <article key={n} className="rounded-xl bg-white p-7 shadow-sm">
+                    <div className="mb-5 flex gap-1 text-amber-500">
+                      {[0, 1, 2, 3, 4].map((i) => (
+                        <Star key={i} size={16} fill="currentColor" />
+                      ))}
+                    </div>
+                    <p className="mb-6 text-sm text-gray-500">&ldquo;{t.quote}&rdquo;</p>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="grid size-11 place-items-center rounded-full bg-orange/15 text-xs font-bold text-orange">
+                          {(t.by || 'YO').slice(0, 2).toUpperCase()}
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-bold">{t.by}</h3>
+                          <span className="text-[10px] text-gray-500">{t.role}</span>
+                        </div>
+                      </div>
+                      <Quote size={30} className="text-orange" />
+                    </div>
+                  </article>
+                ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </>
+  );
+}

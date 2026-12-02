@@ -32,6 +32,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { site, pillars, testimonials, resources, gallery } from './content';
+import { SiteHeader } from './components/SiteHeader';
+import { SiteFooter } from './components/SiteFooter';
 
 function Button({
   children,
@@ -143,6 +145,7 @@ const BOARD = [
 
 export default function Home() {
   const [heroIdx, setHeroIdx] = useState(0);
+  const [showProgress, setShowProgress] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [search, setSearch] = useState(false);
   const [query, setQuery] = useState('');
@@ -345,7 +348,7 @@ export default function Home() {
                 <img src="/photos/library/img-1593.jpg" className="h-16 w-48 rounded-full object-cover" alt="YOSA facilitators" />
               </div>
               <div className="flex flex-wrap items-center gap-7">
-                <Button href="#contact">Partner With Us</Button>
+                <Button href="/about">Read More About Us</Button>
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 place-items-center rounded-full border">
                     <Phone size={18} />
@@ -409,6 +412,80 @@ export default function Home() {
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        {/* 3b. Our Impact (Prominent Homepage Section with Selected Photos + See Our Progress) */}
+        <section id="impact" className="section bg-white">
+          <div className="wrap">
+            <div className="mx-auto mb-12 max-w-2xl text-center">
+              <div className="flex justify-center">
+                <span className="eyebrow">Our Impact</span>
+              </div>
+              <h2 className="heading">From opportunity to measurable impact.</h2>
+              <p className="mt-4 text-sm text-gray-600">
+                Real, sustained outcomes across our 10 partner schools in Soweto, tracked year-on-year alongside educators and families.
+              </p>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ['/photos/library/img-1405.jpg', '33 → 1', 'Teenage pregnancies (2018 to 2025)'],
+                ['/photos/library/img-1573.jpg', '43 → 3', 'Substance abuse incidents'],
+                ['/photos/careers-visit.jpg', '160+', 'University acceptances'],
+                ['/photos/library/img-1611.jpg', '7,000+', 'Learners reached across 10 schools'],
+              ].map(([img, stat, label]) => (
+                <article key={label} className="overflow-hidden rounded-2xl border border-black/10 bg-[#f7f7f9] shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                  <div className="h-48 overflow-hidden">
+                    <img src={img} alt={label} className="h-full w-full object-cover" />
+                  </div>
+                  <div className="p-6">
+                    <strong className="block text-3xl font-extrabold text-orange">{stat}</strong>
+                    <p className="mt-2 text-xs font-semibold text-ink">{label}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-10 text-center">
+              <Button onClick={() => setShowProgress((v) => !v)}>
+                {showProgress ? 'Hide Our Progress' : 'See Our Progress'}
+              </Button>
+            </div>
+
+            {showProgress && (
+              <div className="mt-8 grid gap-6 rounded-3xl bg-[#f4f4f4] p-8 md:grid-cols-2">
+                <div>
+                  <h3 className="text-lg font-bold text-ink">Measurable School Outcomes (2018 to 2025)</h3>
+                  <div className="mt-5 space-y-4">
+                    {[
+                      ['Teenage pregnancy reduction', '97% reduction (33 → 1)', '97%'],
+                      ['Substance abuse incident reduction', '93% reduction (43 → 3)', '93%'],
+                      ['Tertiary & university placement', '160+ acceptances', '85%'],
+                    ].map(([title, sub, pct]) => (
+                      <div key={title}>
+                        <div className="mb-1.5 flex justify-between text-xs font-bold">
+                          <span>{title}</span>
+                          <span className="text-orange">{sub}</span>
+                        </div>
+                        <div className="h-2 rounded-full bg-black/10">
+                          <div className="h-full rounded-full bg-orange" style={{ width: pct }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex flex-col justify-center">
+                  <h3 className="text-lg font-bold text-ink">Consistent, Accountable Delivery</h3>
+                  <p className="mt-3 text-xs text-gray-600">
+                    Every programme is tracked through regular reporting, partner-aligned data presentation, programme monitoring systems, and transparent outcome communication.
+                  </p>
+                  <div className="mt-5">
+                    <Button href="/about">Explore Full History &amp; Governance</Button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
@@ -865,76 +942,7 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="relative bg-ink text-white">
-        <div className="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.1fr_.7fr_1.1fr_1.1fr]">
-          <div>
-            <img src="/brand/yosa-logo-white.svg" alt="YOSA" className="mb-6 w-40" />
-            <p className="mb-6 text-xs text-white/60">
-              Youth Opportunities South Africa, empowering learners in under-resourced schools through education, life skills, and community care.
-            </p>
-            <div className="flex gap-2">
-              {[Globe, Share2, ExternalLink].map((IconComp, i) => (
-                <a
-                  href={site.social[i]?.href || '#contact'}
-                  aria-label={['Facebook', 'Instagram', 'YouTube'][i]}
-                  key={i}
-                  className="rounded border border-white/20 p-2 hover:bg-orange"
-                >
-                  <IconComp size={15} />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h3 className="mb-6 text-xl font-bold">Quick Links</h3>
-            <div className="mb-6 h-0.5 w-16 bg-orange" />
-            {[
-              ['About Us', '#about'],
-              ['Our Programmes', '#causes'],
-              ['Leadership', '#leadership'],
-              ['Photo Gallery', '/gallery'],
-              ['Contact Us', '#contact'],
-            ].map(([t, h]) => (
-              <a href={h} key={t} className="mb-3 flex items-center gap-2 text-xs text-white/70 hover:text-orange">
-                <ArrowRight size={12} />
-                {t}
-              </a>
-            ))}
-          </div>
-
-          <div>
-            <h3 className="mb-6 text-xl font-bold">Registration</h3>
-            <div className="mb-6 h-0.5 w-16 bg-orange" />
-            <p className="text-xs text-white/70">Reg: {site.reg}</p>
-            <p className="mt-2 text-xs text-white/70">Sekwati Primary School, 752 Metlatoe Street, Molapo, Soweto, 1818</p>
-          </div>
-
-          <div>
-            <h3 className="mb-6 text-xl font-bold">Contact Us</h3>
-            <div className="mb-6 h-0.5 w-16 bg-orange" />
-            <a href="mailto:info@youthopportunitiessa.org" className="mb-3 flex items-center gap-2 text-xs">
-              <Mail size={14} />
-              info@youthopportunitiessa.org
-            </a>
-            <a href="tel:+27630712093" className="mb-3 flex items-center gap-2 text-xs">
-              <Phone size={14} />
-              +27 63 071 2093
-            </a>
-            <a href="tel:+27761186382" className="mb-5 flex items-center gap-2 text-xs">
-              <Phone size={14} />
-              +27 76 118 6382
-            </a>
-          </div>
-        </div>
-
-        <div className="bg-orange py-5">
-          <div className="wrap flex flex-wrap justify-between gap-3 text-[10px]">
-            <span>© {new Date().getFullYear()} Youth Opportunities South Africa (YOSA). All rights reserved.</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {notice && (
         <div
