@@ -164,92 +164,9 @@ export default function Home() {
     return () => clearInterval(id);
   }, []);
 
-  const nav = [
-    ['Home', '#home'],
-    ['About', '#about'],
-    ['Programmes', '#causes'],
-    ['Leadership', '#leadership'],
-    ['Gallery', '/gallery'],
-    ['Resources', '#blog'],
-    ['Contact', '#contact'],
-  ];
-
   return (
     <>
-      <header className="absolute inset-x-0 top-0 z-30 text-white">
-        <div className="mx-auto flex h-24 w-[91%] items-center justify-between gap-6">
-          <a href="#home" className="relative z-10 rounded-b-[42%] bg-white px-6 pb-6 pt-6">
-            <img src="/brand/yosa-wordmark.svg" alt="YOSA home" className="w-36" />
-          </a>
-        <nav className="hidden items-center gap-7 text-xs font-bold lg:flex">
-  {nav.map(([n, h]) => (
-    <a key={n} href={h} className="flex items-center gap-1.5 hover:text-orange">
-      {n}
-    </a>
-  ))}
-</nav>
-          <div className="flex items-center gap-5">
-            <button type="button" aria-label="Open search" onClick={() => setSearch(true)}>
-              <Search size={19} />
-            </button>
-            <Button href="/contact" className="hidden sm:inline-flex">
-              Partner With Us
-            </Button>
-            <button type="button" className="lg:hidden" aria-label="Open navigation" onClick={() => setMobile(true)}>
-              <Menu />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {mobile && (
-        <div className="fixed inset-0 z-50 bg-black/60" onClick={() => setMobile(false)}>
-          <aside onClick={(e) => e.stopPropagation()} className="absolute right-0 top-0 flex h-full w-80 flex-col bg-white p-7">
-            <div className="mb-8 flex justify-between">
-              <img src="/brand/yosa-wordmark.svg" alt="YOSA" className="w-32" />
-              <button type="button" aria-label="Close navigation" onClick={() => setMobile(false)}>
-                <X />
-              </button>
-            </div>
-            {nav.map(([n, h]) => (
-              <a key={n} href={h} onClick={() => setMobile(false)} className="border-b border-black/10 py-4 font-bold">
-                {n}
-              </a>
-            ))}
-          </aside>
-        </div>
-      )}
-
-      {search && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-7 bg-ink/95 p-6 backdrop-blur-lg">
-          <button type="button" className="text-white" aria-label="Close search" onClick={() => setSearch(false)}>
-            <X size={30} />
-          </button>
-          <form
-            className="flex w-full max-w-xl rounded-full border border-white/40 p-4 text-white"
-            onSubmit={(e) => {
-              e.preventDefault();
-              setNotice(query.trim() ? `Explore our programmes, events, and stories below for “${query}”.` : 'Enter a search term.');
-              if (query.trim()) {
-                setSearch(false);
-                document.getElementById('causes')?.scrollIntoView();
-              }
-            }}
-          >
-            <input
-              autoFocus
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search programmes, events, stories…"
-              aria-label="Search website"
-              className="w-full bg-transparent outline-none"
-            />
-            <button type="submit" aria-label="Search">
-              <Search />
-            </button>
-          </form>
-        </div>
-      )}
+      <SiteHeader />
 
       <main>
         {/* 1. Hero Section with Auto-Sliding Carousel inside .hero-mask & Hands Background */}
