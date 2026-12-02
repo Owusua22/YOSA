@@ -233,7 +233,7 @@ export default function Home() {
                 />
                 {/* Main heart photo */}
                 <image
-                  href="/photos/library/img-1405.jpg"
+                  href="/photos/about-heart.png"
                   x="50"
                   y="28"
                   width="460"
