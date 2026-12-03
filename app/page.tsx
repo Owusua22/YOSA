@@ -235,10 +235,10 @@ export default function Home() {
                 <image
                   href="/photos/about-heart.png"
                   x="50"
-                  y="28"
+                  y="45"
                   width="460"
-                  height="425"
-                  preserveAspectRatio="xMidYMid slice"
+                  height="408"
+                  preserveAspectRatio="xMidYMin slice"
                   clipPath="url(#yosa-heart-clip)"
                 />
                 {/* Orange ribbon & 10+ Years Of Impact badge clipped inside heart */}
