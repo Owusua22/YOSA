@@ -347,77 +347,54 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 3b. Our Impact (Prominent Homepage Section with Selected Photos + See Our Progress) */}
+        {/* 3b. Our Impact (3-Card Layout matching reference screenshot) */}
         <section id="impact" className="section bg-white">
           <div className="wrap">
-            <div className="mx-auto mb-12 max-w-2xl text-center">
-              <div className="flex justify-center">
-                <span className="eyebrow">Our Impact</span>
-              </div>
-              <h2 className="heading">From opportunity to measurable impact.</h2>
-              <p className="mt-4 text-sm text-gray-600">
-                Real, sustained outcomes across our 10 partner schools in Soweto, tracked year-on-year alongside educators and families.
+            <div className="mx-auto mb-8 max-w-2xl text-center">
+              <h2 className="heading">Our Impact</h2>
+              <p className="mt-3 text-base font-medium text-gray-600">
+                Where we began. How far we&apos;ve come.
               </p>
             </div>
+            <div className="mb-10 border-t border-black/10" />
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-8 md:grid-cols-3">
               {[
-                ['/photos/library/img-1405.jpg', '33 → 1', 'Teenage pregnancies (2018 to 2025)'],
-                ['/photos/library/img-1573.jpg', '43 → 3', 'Substance abuse incidents'],
-                ['/photos/careers-visit.jpg', '160+', 'University acceptances'],
-                ['/photos/library/img-1611.jpg', '7,000+', 'Learners reached across 10 schools'],
-              ].map(([img, stat, label]) => (
-                <article key={label} className="overflow-hidden rounded-2xl border border-black/10 bg-[#f7f7f9] shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-                  <div className="h-48 overflow-hidden">
-                    <img src={img} alt={label} className="h-full w-full object-cover" />
+                [
+                  '/photos/library/img-1405.jpg',
+                  'Reducing teenage pregnancy',
+                  'Our journey towards healthier, brighter futures.',
+                ],
+                [
+                  '/photos/careers-visit.jpg',
+                  'Empowering through technology',
+                  'Opening doors to digital education and opportunity.',
+                ],
+                [
+                  '/photos/library/img-1611.jpg',
+                  'Strengthening education',
+                  'Empowering educators to inspire the next generation.',
+                ],
+              ].map(([img, title, desc]) => (
+                <article key={title} className="group">
+                  <div className="mb-4 overflow-hidden rounded-2xl">
+                    <img
+                      src={img}
+                      alt={title}
+                      className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
                   </div>
-                  <div className="p-6">
-                    <strong className="block text-3xl font-extrabold text-orange">{stat}</strong>
-                    <p className="mt-2 text-xs font-semibold text-ink">{label}</p>
-                  </div>
+                  <h3 className="text-lg font-bold text-ink">{title}</h3>
+                  <p className="mt-1.5 text-sm text-gray-500">{desc}</p>
+                  <a
+                    href="/impact"
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition hover:text-orange"
+                  >
+                    See our progress <ArrowRight size={15} />
+                  </a>
                 </article>
               ))}
             </div>
-
-            <div className="mt-10 text-center">
-              <Button onClick={() => setShowProgress((v) => !v)}>
-                {showProgress ? 'Hide Our Progress' : 'See Our Progress'}
-              </Button>
-            </div>
-
-            {showProgress && (
-              <div className="mt-8 grid gap-6 rounded-3xl bg-[#f4f4f4] p-8 md:grid-cols-2">
-                <div>
-                  <h3 className="text-lg font-bold text-ink">Measurable School Outcomes (2018 to 2025)</h3>
-                  <div className="mt-5 space-y-4">
-                    {[
-                      ['Teenage pregnancy reduction', '97% reduction (33 → 1)', '97%'],
-                      ['Substance abuse incident reduction', '93% reduction (43 → 3)', '93%'],
-                      ['Tertiary & university placement', '160+ acceptances', '85%'],
-                    ].map(([title, sub, pct]) => (
-                      <div key={title}>
-                        <div className="mb-1.5 flex justify-between text-xs font-bold">
-                          <span>{title}</span>
-                          <span className="text-orange">{sub}</span>
-                        </div>
-                        <div className="h-2 rounded-full bg-black/10">
-                          <div className="h-full rounded-full bg-orange" style={{ width: pct }} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="flex flex-col justify-center">
-                  <h3 className="text-lg font-bold text-ink">Consistent, Accountable Delivery</h3>
-                  <p className="mt-3 text-xs text-gray-600">
-                    Every programme is tracked through regular reporting, partner-aligned data presentation, programme monitoring systems, and transparent outcome communication.
-                  </p>
-                  <div className="mt-5">
-                    <Button href="/about">Explore Full History &amp; Governance</Button>
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
         </section>
 
