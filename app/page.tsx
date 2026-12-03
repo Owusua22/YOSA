@@ -241,26 +241,17 @@ export default function Home() {
                   preserveAspectRatio="xMidYMin slice"
                   clipPath="url(#yosa-heart-clip)"
                 />
-                {/* Orange ribbon & 10+ Years Of Impact badge clipped inside heart */}
-                <g clipPath="url(#yosa-heart-clip)">
-                  <path
-                    d="M85,205 C85,115 155,65 235,105 C285,130 335,105 385,65 C445,20 510,75 495,145 C475,200 390,210 330,175 C270,140 235,235 260,365 L215,435 C150,360 85,295 85,205 Z"
-                    fill="#F15822"
-                  />
-                  <image
-                    href="/photos/library/img-1384.jpg"
-                    x="100"
-                    y="98"
-                    width="156"
-                    height="156"
-                    preserveAspectRatio="xMidYMid slice"
-                    clipPath="url(#yosa-inset-circle)"
-                  />
-                  <text x="415" y="132" textAnchor="middle" fill="#ffffff" fontSize="34" fontWeight="800">
+                {/* Compact 10+ Years Of Impact badge at bottom-right so faces stay 100% visible */}
+                <g transform="translate(360, 385)">
+                  <rect x="0" y="0" width="155" height="64" rx="32" fill="#F15822" />
+                  <text x="38" y="42" textAnchor="middle" fill="#ffffff" fontSize="26" fontWeight="800">
                     10+
                   </text>
-                  <text x="415" y="156" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="600">
-                    Years Of Impact
+                  <text x="104" y="29" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">
+                    Years Of
+                  </text>
+                  <text x="104" y="44" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">
+                    Impact
                   </text>
                 </g>
               </svg>
