@@ -171,23 +171,41 @@ export default function Home() {
       <main>
         {/* 1. Hero Section with Auto-Sliding Carousel inside .hero-mask & Hands Background */}
         <section id="home" className="relative overflow-hidden bg-ink text-white">
-          <div className="relative mx-auto grid min-h-[760px] w-[91%] items-center lg:grid-cols-2">
-            <div className="fade relative z-10 pb-14 pt-40 lg:py-48">
+          <div className="relative mx-auto grid min-h-[540px] w-[91%] items-center gap-8 lg:min-h-[760px] lg:grid-cols-2">
+            <div className="fade relative z-10 pb-10 pt-14 lg:py-48">
               <div className="eyebrow text-[11px] tracking-[2px]">YOSA: Changing the world; one person at a time</div>
-              <h1 className="max-w-xl text-[clamp(34px,4vw,54px)] font-bold leading-[1.1] tracking-[-1.5px]">
+              <h1 className="max-w-xl text-[clamp(30px,4vw,54px)] font-bold leading-[1.1] tracking-[-1.2px] lg:tracking-[-1.5px]">
                 Developing Young Change Agents. Creating Ripples of Impact.
               </h1>
-              <p className="mb-8 mt-6 max-w-lg text-sm text-white/70">
+              <p className="mb-7 mt-5 max-w-lg text-sm text-white/75">
                 YOSA applies a holistic Positive Youth Development model rooted in the 6C framework, Competence, Confidence, Connection, Character, Care and Contribution, to create lasting ripple effects within school communities.
               </p>
-              <div className="flex flex-wrap items-center gap-7">
+              <div className="flex flex-wrap items-center gap-5 sm:gap-7">
                 <Button href="/contact">Partner With Us</Button>
                 <Donors />
               </div>
+
+              {/* Mobile / Tablet Hero Carousel */}
+              <div className="mt-8 overflow-hidden rounded-2xl border-2 border-orange/60 lg:hidden">
+                <div
+                  className="flex transition-transform duration-700 ease-out"
+                  style={{ transform: `translateX(-${heroIdx * 100}%)` }}
+                >
+                  {HERO_IMAGES.map((src) => (
+                    <img
+                      key={src}
+                      src={src}
+                      alt="YOSA learners and facilitators"
+                      className="aspect-[16/10] w-full min-w-full object-cover object-top"
+                    />
+                  ))}
+                </div>
+              </div>
+
               <img
                 src="https://charitics.temptics.com/assets/img/vector-img.png"
                 alt=""
-                className="pointer-events-none absolute -bottom-14 left-8 w-[430px] opacity-40"
+                className="pointer-events-none absolute -bottom-14 left-8 hidden w-[430px] opacity-40 lg:block"
               />
             </div>
 
