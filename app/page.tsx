@@ -284,20 +284,6 @@ export default function Home() {
               <p className="mb-6 text-sm text-gray-600">
                 <strong>The Challenge We Address:</strong> YOSA works in communities facing interconnected challenges including teenage pregnancy, substance abuse, limited academic participation, psychosocial vulnerability and the systemic pressures that perpetuate cycles of poverty.
               </p>
-              <div className="mb-7 flex flex-wrap items-center gap-5">
-                <div>
-                  <h3 className="mb-3 flex items-center gap-3 text-xl font-bold">
-                    <span className="grid size-11 place-items-center rounded-2xl bg-orange text-white">
-                      <Heart />
-                    </span>
-                    The YOSA Model &amp; 6C Framework
-                  </h3>
-                  <p className="flex items-center gap-2 text-xs">
-                    <Check size={15} className="text-orange" /> Competence, Confidence, Connection, Character, Care &amp; Contribution
-                  </p>
-                </div>
-                <img src="/photos/library/img-1593.jpg" className="h-16 w-48 rounded-full object-cover" alt="YOSA facilitators" />
-              </div>
               <div className="flex flex-wrap items-center gap-7">
                 <Button href="/about">Read More About Us</Button>
                 <div className="flex items-center gap-3">
