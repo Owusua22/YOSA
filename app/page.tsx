@@ -32,6 +32,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { site, pillars, testimonials, resources, gallery } from './content';
+import { SiteHeader } from './components/SiteHeader';
+import { SiteFooter } from './components/SiteFooter';
 
 function Button({
   children,
@@ -143,6 +145,7 @@ const BOARD = [
 
 export default function Home() {
   const [heroIdx, setHeroIdx] = useState(0);
+  const [showProgress, setShowProgress] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [search, setSearch] = useState(false);
   const [query, setQuery] = useState('');
@@ -153,6 +156,7 @@ export default function Home() {
   const [contactForm, setContactForm] = useState({ name: '', email: '', mobile: '' });
   const donations = useRef<HTMLDivElement | null>(null);
   const blogs = useRef<HTMLDivElement | null>(null);
+  const testsRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -161,113 +165,49 @@ export default function Home() {
     return () => clearInterval(id);
   }, []);
 
-  const nav = [
-    ['Home', '#home'],
-    ['About', '#about'],
-    ['Programmes', '#causes'],
-    ['Leadership', '#leadership'],
-    ['Gallery', '/gallery'],
-    ['Resources', '#blog'],
-    ['Contact', '#contact'],
-  ];
-
   return (
     <>
-      <header className="absolute inset-x-0 top-0 z-30 text-white">
-        <div className="mx-auto flex h-24 w-[91%] items-center justify-between gap-6">
-          <a href="#home" className="relative z-10 rounded-b-[42%] bg-white px-6 pb-6 pt-6">
-            <img src="/brand/yosa-wordmark.svg" alt="YOSA home" className="w-36" />
-          </a>
-        <nav className="hidden items-center gap-7 text-xs font-bold lg:flex">
-  {nav.map(([n, h]) => (
-    <a key={n} href={h} className="flex items-center gap-1.5 hover:text-orange">
-      {n}
-    </a>
-  ))}
-</nav>
-          <div className="flex items-center gap-5">
-            <button type="button" aria-label="Open search" onClick={() => setSearch(true)}>
-              <Search size={19} />
-            </button>
-            <Button href="#contact" className="hidden sm:inline-flex">
-              Partner With Us
-            </Button>
-            <button type="button" className="lg:hidden" aria-label="Open navigation" onClick={() => setMobile(true)}>
-              <Menu />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {mobile && (
-        <div className="fixed inset-0 z-50 bg-black/60" onClick={() => setMobile(false)}>
-          <aside onClick={(e) => e.stopPropagation()} className="absolute right-0 top-0 flex h-full w-80 flex-col bg-white p-7">
-            <div className="mb-8 flex justify-between">
-              <img src="/brand/yosa-wordmark.svg" alt="YOSA" className="w-32" />
-              <button type="button" aria-label="Close navigation" onClick={() => setMobile(false)}>
-                <X />
-              </button>
-            </div>
-            {nav.map(([n, h]) => (
-              <a key={n} href={h} onClick={() => setMobile(false)} className="border-b border-black/10 py-4 font-bold">
-                {n}
-              </a>
-            ))}
-          </aside>
-        </div>
-      )}
-
-      {search && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-7 bg-ink/95 p-6 backdrop-blur-lg">
-          <button type="button" className="text-white" aria-label="Close search" onClick={() => setSearch(false)}>
-            <X size={30} />
-          </button>
-          <form
-            className="flex w-full max-w-xl rounded-full border border-white/40 p-4 text-white"
-            onSubmit={(e) => {
-              e.preventDefault();
-              setNotice(query.trim() ? `Explore our programmes, events, and stories below for “${query}”.` : 'Enter a search term.');
-              if (query.trim()) {
-                setSearch(false);
-                document.getElementById('causes')?.scrollIntoView();
-              }
-            }}
-          >
-            <input
-              autoFocus
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search programmes, events, stories…"
-              aria-label="Search website"
-              className="w-full bg-transparent outline-none"
-            />
-            <button type="submit" aria-label="Search">
-              <Search />
-            </button>
-          </form>
-        </div>
-      )}
+      <SiteHeader />
 
       <main>
         {/* 1. Hero Section with Auto-Sliding Carousel inside .hero-mask & Hands Background */}
         <section id="home" className="relative overflow-hidden bg-ink text-white">
-          <div className="relative mx-auto grid min-h-[760px] w-[91%] items-center lg:grid-cols-2">
-            <div className="fade relative z-10 pb-14 pt-40 lg:py-48">
+          {/* Mobile / Tablet Background Carousel */}
+          <div className="absolute inset-0 overflow-hidden lg:hidden">
+            <div
+              className="flex h-full w-full transition-transform duration-700 ease-out"
+              style={{ transform: `translateX(-${heroIdx * 100}%)` }}
+            >
+              {HERO_IMAGES.map((src) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt="YOSA learners and facilitators"
+                  className="h-full min-w-full object-cover object-top"
+                />
+              ))}
+            </div>
+            <div className="absolute inset-0 bg-ink/70" />
+          </div>
+
+          <div className="relative mx-auto grid min-h-[540px] w-[91%] items-center gap-8 lg:min-h-[760px] lg:grid-cols-2">
+            <div className="fade relative z-10 pb-14 pt-16 lg:py-48">
               <div className="eyebrow text-[11px] tracking-[2px]">YOSA: Changing the world; one person at a time</div>
-              <h1 className="max-w-xl text-[clamp(34px,4vw,54px)] font-bold leading-[1.1] tracking-[-1.5px]">
+              <h1 className="max-w-xl text-[clamp(30px,4vw,54px)] font-bold leading-[1.1] tracking-[-1.2px] lg:tracking-[-1.5px]">
                 Developing Young Change Agents. Creating Ripples of Impact.
               </h1>
-              <p className="mb-8 mt-6 max-w-lg text-sm text-white/70">
+              <p className="mb-7 mt-5 max-w-lg text-sm text-white/80 lg:text-white/75">
                 YOSA applies a holistic Positive Youth Development model rooted in the 6C framework, Competence, Confidence, Connection, Character, Care and Contribution, to create lasting ripple effects within school communities.
               </p>
-              <div className="flex flex-wrap items-center gap-7">
-                <Button href="#contact">Partner With Us</Button>
+              <div className="flex flex-wrap items-center gap-5 sm:gap-7">
+                <Button href="/contact">Partner With Us</Button>
                 <Donors />
               </div>
+
               <img
                 src="https://charitics.temptics.com/assets/img/vector-img.png"
                 alt=""
-                className="pointer-events-none absolute -bottom-14 left-8 w-[430px] opacity-40"
+                className="pointer-events-none absolute -bottom-14 left-8 hidden w-[430px] opacity-40 lg:block"
               />
             </div>
 
@@ -296,30 +236,45 @@ export default function Home() {
         <section id="about" className="section">
           <div className="wrap grid items-center gap-14 md:grid-cols-2">
             <div className="relative mx-auto w-full max-w-[520px]">
-              <svg viewBox="0 0 520 480" className="w-full h-auto block" role="img" aria-label="YOSA team and learners">
+              <svg viewBox="0 0 540 500" className="block h-auto w-full" role="img" aria-label="YOSA team and learners">
                 <defs>
                   <clipPath id="yosa-heart-clip">
-                    <path d="M260,452 C260,452 24,310 24,158 C24,78 86,20 162,20 C208,20 244,44 260,78 C276,44 312,20 358,20 C434,20 496,78 496,158 C496,310 260,452 260,452 Z" />
+                    <path d="M280,445 C280,445 55,310 55,165 C55,88 115,32 188,32 C232,32 265,55 280,88 C295,55 328,32 372,32 C445,32 505,88 505,165 C505,310 280,445 280,445 Z" />
+                  </clipPath>
+                  <clipPath id="yosa-inset-circle">
+                    <circle cx="178" cy="175" r="76" />
                   </clipPath>
                 </defs>
-                <ellipse cx="110" cy="360" rx="95" ry="62" transform="rotate(-24 110 360)" fill="#f8b49b" opacity="0.55" />
+                {/* Soft peach/pink paint splash behind bottom-left */}
+                <path
+                  d="M12,275 C35,330 85,365 145,390 C190,410 235,435 265,470 C210,485 130,475 75,430 C25,388 2,325 12,275 Z"
+                  fill="#EFBDBF"
+                  opacity="0.75"
+                />
+                {/* Main heart photo */}
                 <image
-                  href="/photos/team.jpg"
-                  x="0"
-                  y="0"
-                  width="520"
-                  height="480"
-                  preserveAspectRatio="xMidYMid slice"
+                  href="/photos/about-heart.png"
+                  x="50"
+                  y="45"
+                  width="460"
+                  height="408"
+                  preserveAspectRatio="xMidYMin slice"
                   clipPath="url(#yosa-heart-clip)"
                 />
+                {/* Compact 10+ Years Of Impact badge at bottom-right so faces stay 100% visible */}
+                <g transform="translate(360, 385)">
+                  <rect x="0" y="0" width="155" height="64" rx="32" fill="#F15822" />
+                  <text x="38" y="42" textAnchor="middle" fill="#ffffff" fontSize="26" fontWeight="800">
+                    10+
+                  </text>
+                  <text x="104" y="29" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">
+                    Years Of
+                  </text>
+                  <text x="104" y="44" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">
+                    Impact
+                  </text>
+                </g>
               </svg>
-              <div className="absolute -left-3 -top-3 size-32 overflow-hidden rounded-full border-[6px] border-orange bg-white shadow-xl">
-                <img src="/photos/library/img-1384.jpg" alt="YOSA learners" className="h-full w-full object-cover" />
-              </div>
-              <div className="absolute -right-2 bottom-4 flex items-center gap-2.5 rounded-full bg-orange px-5 py-3 text-white shadow-xl">
-                <strong className="text-2xl font-extrabold leading-none">10+</strong>
-                <span className="max-w-[82px] text-xs font-semibold leading-tight">Years Of Impact</span>
-              </div>
             </div>
 
             <div>
@@ -330,22 +285,8 @@ export default function Home() {
               <p className="mb-6 text-sm text-gray-600">
                 <strong>The Challenge We Address:</strong> YOSA works in communities facing interconnected challenges including teenage pregnancy, substance abuse, limited academic participation, psychosocial vulnerability and the systemic pressures that perpetuate cycles of poverty.
               </p>
-              <div className="mb-7 flex flex-wrap items-center gap-5">
-                <div>
-                  <h3 className="mb-3 flex items-center gap-3 text-xl font-bold">
-                    <span className="grid size-11 place-items-center rounded-2xl bg-orange text-white">
-                      <Heart />
-                    </span>
-                    The YOSA Model &amp; 6C Framework
-                  </h3>
-                  <p className="flex items-center gap-2 text-xs">
-                    <Check size={15} className="text-orange" /> Competence, Confidence, Connection, Character, Care &amp; Contribution
-                  </p>
-                </div>
-                <img src="/photos/library/img-1593.jpg" className="h-16 w-48 rounded-full object-cover" alt="YOSA facilitators" />
-              </div>
               <div className="flex flex-wrap items-center gap-7">
-                <Button href="#contact">Partner With Us</Button>
+                <Button href="/about">Read More About Us</Button>
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 place-items-center rounded-full border">
                     <Phone size={18} />
@@ -412,247 +353,128 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. Support Learners Banner (Strictly Progress + Image, no Custom Donate Box) */}
-        <section id="donate" className="section">
-          <div className="wrap overflow-hidden rounded-3xl bg-orange p-6 md:p-10">
-            <div className="grid items-center gap-10 md:grid-cols-2">
-              <div className="overflow-hidden rounded-2xl">
-                <img
-                  src="/photos/careers-visit.jpg"
-                  alt="YOSA learners supported across partner schools"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-              </div>
-              <div className="text-white">
-                <div className="eyebrow text-white">Partner Impact</div>
-                <h2 className="heading text-white">Support Learners by Partnering With Us</h2>
-                <div className="mb-4 mt-10 h-1 rounded-full bg-white/30">
-                  <div className="relative h-full w-[78%] bg-white">
-                    <span className="absolute -right-3 -top-7 text-xs font-bold">78%</span>
-                    <span className="absolute -right-1 -top-1 size-3 rounded-full border-[3px] border-white bg-orange" />
-                  </div>
-                </div>
-                <div className="mb-8 flex justify-between text-xs font-semibold">
-                  <span>160+ University Acceptances</span>
-                  <span>10 Partner Schools</span>
-                </div>
-                <Button href="#contact" light>
-                  Partner With Us
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. 4-Circle Reach Stats */}
-        <div className="section bg-ink pattern">
-          <div className="wrap grid grid-cols-2 gap-5 md:grid-cols-4">
-            {[
-              [Users, '7,000+', 'People directly supported'],
-              [HandHeart, '10', 'Soweto junior & high schools'],
-              [Gift, '150', 'Children in after-school care'],
-              [Heart, '13', 'Child-headed households'],
-            ].map(([IconComp, n, t]: any) => (
-              <div
-                key={n}
-                className="flex aspect-square flex-col items-center justify-center rounded-full border border-white/20 p-4 text-white hover:border-orange hover:bg-orange/10"
-              >
-                <IconComp size={42} strokeWidth={1.3} />
-                <strong className="my-4 font-heading text-4xl">{n}</strong>
-                <span className="text-center text-[11px]">{t}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 5b. The YOSA Model & 6C Framework */}
-        <section id="model" className="section bg-white">
+        {/* 3b. Our Impact (3-Card Layout matching reference screenshot) */}
+        <section id="impact" className="section bg-white">
           <div className="wrap">
-            <div className="mx-auto mb-12 max-w-2xl text-center">
-              <div className="flex justify-center">
-                <span className="eyebrow">The YOSA Model &amp; 6C Framework</span>
-              </div>
-              <h2 className="heading">YOSA: How the Model Works in Practice</h2>
-              <p className="mt-4 text-sm text-gray-600">
-                The model is guided by a structured developmental framework. Each stage reinforces the next. Change is developmental rather than reactive, creating sustained internal and external growth.
+            <div className="mx-auto mb-8 max-w-2xl text-center">
+              <h2 className="heading">Our Impact</h2>
+              <p className="mt-3 text-base font-medium text-gray-600">
+                Where we began. How far we&apos;ve come.
               </p>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mb-10 border-t border-black/10" />
+
+            <div className="grid gap-8 md:grid-cols-3">
               {[
-                ['01', 'Competence', 'Developing practical and academic skills', GraduationCap],
-                ['02', 'Confidence', 'Strengthening belief in personal capability', Award],
-                ['03', 'Connection', 'Building healthy relationships with peers, educators, and family', Users],
-                ['04', 'Character', 'Reinforcing responsibility and integrity', ShieldCheck],
-                ['05', 'Care', 'Cultivating empathy and social awareness', Heart],
-                ['06', 'Contribution', 'Encouraging active participation in community wellbeing', HandHeart],
-              ].map(([num, title, desc, IconComp]: any) => (
-                <div key={title} className="group rounded-2xl border border-black/10 bg-[#f7f7f9] p-6 transition hover:-translate-y-1 hover:border-orange hover:bg-white hover:shadow-md">
-                  <div className="flex items-center justify-between">
-                    <span className="grid size-12 place-items-center rounded-2xl bg-orange text-white shadow-sm">
-                      <IconComp size={22} />
-                    </span>
-                    <span className="text-xs font-extrabold text-orange/60 group-hover:text-orange">{num}</span>
+                [
+                  '/photos/library/img-1405.jpg',
+                  'Reducing teenage pregnancy',
+                  'Our journey towards healthier, brighter futures.',
+                ],
+                [
+                  '/photos/careers-visit.jpg',
+                  'Empowering through technology',
+                  'Opening doors to digital education and opportunity.',
+                ],
+                [
+                  '/photos/library/img-1611.jpg',
+                  'Strengthening education',
+                  'Empowering educators to inspire the next generation.',
+                ],
+              ].map(([img, title, desc]) => (
+                <article key={title} className="group">
+                  <div className="mb-4 overflow-hidden rounded-2xl">
+                    <img
+                      src={img}
+                      alt={title}
+                      className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-ink">{title}</h3>
-                  <p className="mt-2 text-xs text-gray-600">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 5c. Why Our Model Works */}
-        <section id="why-model" className="section bg-[#f4f4f4]">
-          <div className="wrap">
-            <div className="mb-10 max-w-2xl">
-              <Title label="Why Our Model Works">Three Pillars, The 6Cs &amp; Focused Delivery</Title>
-            </div>
-            <div className="grid gap-6 lg:grid-cols-3">
-              <article className="overflow-hidden rounded-2xl bg-white shadow-sm">
-                <div className="flex h-56 items-center justify-center bg-[#fff9f4] p-4">
-                  <img src="/photos/three-pillars.webp" alt="YOSA Three Pillars diagram" className="max-h-full w-auto object-contain" />
-                </div>
-                <div className="p-7">
-                  <span className="inline-block bg-orange px-3 py-1 text-[10px] font-bold text-white">01 · Three Pillars</span>
-                  <h3 className="mt-4 text-xl font-bold text-ink">Three Pillars</h3>
-                  <p className="mt-3 text-xs text-gray-600">
-                    YOSA&apos;s model is built on three integrated pillars: 1. Learning Support, 2. Psychosocial Support and 3. Digital Innovation, which together address both academic performance and the underlying factors that shape learner behaviour and opportunity.
-                  </p>
-                  <p className="mt-3 text-xs text-gray-600">
-                    The pillars work because they are interdependent: academic progress is reinforced by emotional stability, and both are strengthened by access to digital skills and opportunity.
-                  </p>
-                </div>
-              </article>
-
-              <article className="overflow-hidden rounded-2xl bg-white shadow-sm">
-                <div className="flex h-56 items-center justify-center bg-[#fff9f4] p-4">
-                  <img src="/photos/6c-model.webp" alt="YOSA 6C Model diagram" className="max-h-full w-auto object-contain" />
-                </div>
-                <div className="p-7">
-                  <span className="inline-block bg-orange px-3 py-1 text-[10px] font-bold text-white">02 · The Ripple Effect</span>
-                  <h3 className="mt-4 text-xl font-bold text-ink">The 6C&apos;s Model: The Ripple Effect</h3>
-                  <p className="mt-3 text-xs text-gray-600">
-                    The 6Cs model is a structured Positive Youth Development framework guiding young people through six interlinked stages: Competence, Confidence, Connection, Character, Care and Contribution.
-                  </p>
-                  <p className="mt-3 text-xs text-gray-600">
-                    It works because it follows a logical developmental progression, strengthening internal capacity before expecting external behaviour change and building protective factors such as identity, belonging, agency and purpose.
-                  </p>
-                </div>
-              </article>
-
-              <article className="overflow-hidden rounded-2xl bg-white shadow-sm">
-                <div className="h-56 overflow-hidden">
-                  <img src="/photos/library/img-1701.jpg" alt="YOSA focused delivery in partner schools" className="h-full w-full object-cover" />
-                </div>
-                <div className="p-7">
-                  <span className="inline-block bg-orange px-3 py-1 text-[10px] font-bold text-white">03 · Focused Delivery</span>
-                  <h3 className="mt-4 text-xl font-bold text-ink">Focused Delivery</h3>
-                  <p className="mt-3 text-xs text-gray-600">
-                    YOSA implements its model through long-term partnerships with a defined number of schools, learners, and families. Sustained change requires depth, consistency and accountability.
-                  </p>
-                  <p className="mt-3 text-xs text-gray-600">
-                    By concentrating resources within partner schools, YOSA builds strong relationships, maintains continuity, and strengthens institutional capacity within schools themselves.
-                  </p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        {/* 6. Our Leadership & Governance (Board of Governors) */}
-        <section id="leadership" className="section bg-[#f4f4f4]">
-          <div className="wrap">
-            <div className="mb-12 grid gap-8 lg:grid-cols-2 lg:items-end">
-              <div>
-                <Title label="Our Leadership & Governance">YOSA Board of Governors</Title>
-                <p className="mt-4 text-sm text-gray-600">
-                  Founded by Dr. Astonishment Mapurisa in 2015, the organisation operates with a clear governance framework aligned to partner and stakeholder expectations.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-white p-6 shadow-sm">
-                <strong className="mb-3 block text-sm font-bold text-ink">Accountability is reinforced through:</strong>
-                <div className="grid grid-cols-1 gap-2 text-xs text-gray-600 sm:grid-cols-2">
-                  <span className="flex items-center gap-2"><Check size={14} className="text-orange" /> Regular reporting</span>
-                  <span className="flex items-center gap-2"><Check size={14} className="text-orange" /> Partner-aligned data presentation</span>
-                  <span className="flex items-center gap-2"><Check size={14} className="text-orange" /> Programme monitoring systems</span>
-                  <span className="flex items-center gap-2"><Check size={14} className="text-orange" /> Transparent outcome communication</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
-              {BOARD.map((m) => (
-                <article key={m.name} className="rounded-2xl bg-white p-6 text-center shadow-sm transition hover:-translate-y-1">
-                  <div className="mx-auto mb-4 grid size-20 place-items-center rounded-full bg-orange/15 text-xl font-extrabold text-orange">
-                    {m.initials}
-                  </div>
-                  <h3 className="text-base font-bold leading-snug text-ink">{m.name}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-gray-500">{m.role}</p>
+                  <h3 className="text-lg font-bold text-ink">{title}</h3>
+                  <p className="mt-1.5 text-sm text-gray-500">{desc}</p>
+                  <a
+                    href="/impact"
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition hover:text-orange"
+                  >
+                    See our progress <ArrowRight size={15} />
+                  </a>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 7. Volunteer / Partner */}
-        <section id="volunteer" className="section">
-          <div className="mx-auto w-[94%] rounded-3xl bg-[#f4f4f4] py-16">
-            <div className="wrap grid items-center gap-14 md:grid-cols-2">
-              <div className="relative before:absolute before:-bottom-4 before:-left-4 before:h-full before:w-full before:rounded-3xl before:border-[3px] before:border-orange">
-                <img src="/photos/impact.jpg" alt="YOSA learners" className="relative aspect-square w-full rounded-3xl object-cover" />
-              </div>
-              <div>
-                <Title label="Join us">Why Partner With YOSA</Title>
-                <p className="mb-6 mt-5 text-sm text-gray-500">
-                  Through long-term partnership and accountable implementation, we aim to shift not only individual trajectories, but the broader conditions that shape opportunity for the next generation.
-                </p>
-                {[
-                  'Fund a Learner’s Annual Kit',
-                  'Sponsor Digital Labs & Transport',
-                  'Mentor Into Career Pathways',
-                ].map((s, i) => (
-                  <div key={s} className="mb-3 rounded-xl border border-black/20 bg-white px-5">
-                    <button
-                      type="button"
-                      onClick={() => setOpen(open === i ? -1 : i)}
-                      aria-expanded={open === i}
-                      className={`flex w-full items-center justify-between gap-4 py-4 text-left text-sm font-bold ${
-                        open === i ? 'text-orange' : ''
-                      }`}
-                    >
-                      {s}
-                      <ChevronDown className={`shrink-0 transition ${open === i ? 'rotate-180' : ''}`} size={17} />
-                    </button>
-                    {open === i && (
-                      <p className="pb-5 text-xs text-gray-500">
-                        {[
-                          'Every contribution strengthens our after-school learning labs, psychosocial care, and family support across partner schools.',
-                          'Help equip our 3 digital labs and support safe transport for learners attending weekend and holiday programmes.',
-                          'Connect learners with tertiary institutions, bursaries, and career mentors, contributing to 160+ university acceptances.',
-                        ][i]}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
+        {/* 4. Support Learners Banner (Full-bleed photo + scalloped wave matching /about) */}
+        <section id="donate" className="relative overflow-hidden bg-ink py-28 text-center text-white">
+          <img
+            src="/photos/library/img-1611.jpg"
+            alt="YOSA learners"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-black/50" />
+          <div className="wrap relative z-10 max-w-2xl">
+            <div className="flex justify-center">
+              <span className="eyebrow text-orange">Support Young Change Agents</span>
+            </div>
+            <h2 className="heading text-white">Support Learners by Partnering With Us</h2>
+            <div className="mt-7">
+              <Button href="/contact">Partner With Us</Button>
             </div>
           </div>
+          <svg
+            viewBox="0 0 1440 48"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute bottom-0 left-0 h-8 w-full text-white"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0,48 L0,24 Q36,0 72,24 T144,24 T216,24 T288,24 T360,24 T432,24 T504,24 T576,24 T648,24 T720,24 T792,24 T864,24 T936,24 T1008,24 T1080,24 T1152,24 T1224,24 T1296,24 T1368,24 T1440,24 L1440,48 Z" />
+          </svg>
         </section>
+
+        {/* 5. 4-Circle Reach Stats */}
+        <div className="section bg-ink pattern">
+          <div className="wrap grid grid-cols-2 gap-5 md:grid-cols-4">
+            {[
+              [Users, '7,000+', 'People directly supported', '/photos/library/img-1384.jpg'],
+              [HandHeart, '10', 'Soweto junior & high schools', '/photos/library/img-1405.jpg'],
+              [Gift, '150', 'Children in after-school care', '/photos/library/img-1611.jpg'],
+              [Heart, '13', 'Child-headed households', '/photos/library/img-1692.jpg'],
+            ].map(([IconComp, n, t, bg]: any) => (
+              <div
+                key={n}
+                className="group relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-full border border-white/20 p-4 text-white transition hover:border-orange"
+              >
+                <img
+                  src={bg}
+                  alt=""
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition duration-300 group-hover:opacity-30"
+                />
+                <div className="relative z-10 flex flex-col items-center">
+                  <IconComp size={42} strokeWidth={1.3} />
+                  <strong className="my-4 font-heading text-4xl">{n}</strong>
+                  <span className="text-center text-[11px]">{t}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* 8. Testimonials */}
         <section className="section mt-5 overflow-hidden bg-[#f4f4f4]">
           <div className="wrap">
-            <div className="mx-auto mb-10 max-w-lg text-center">
-              <div className="flex justify-center">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+              <div className="max-w-lg">
                 <span className="eyebrow">Testimonials</span>
+                <h2 className="heading">What They Are Talking About YOSA</h2>
               </div>
-              <h2 className="heading">What They Are Talking About YOSA</h2>
+              <SliderArrows target={testsRef} />
             </div>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div ref={testsRef} className="scrollrow flex gap-6 overflow-x-auto pb-3">
               {testimonials
                 .filter((t) => !t.pending)
                 .map((t, n) => (
-                  <article key={n} className="rounded-xl bg-white p-7 shadow-sm">
+                  <article key={n} className="min-w-[300px] flex-1 rounded-xl bg-white p-7 shadow-sm md:min-w-[calc(50%-12px)]">
                     <div className="mb-5 flex gap-1 text-amber-500">
                       {[0, 1, 2, 3, 4].map((i) => (
                         <Star key={i} size={16} fill="currentColor" />
@@ -685,9 +507,6 @@ export default function Home() {
               <p className="mb-7 mt-5 text-sm text-gray-500">
                 Explore our annual reports, community newsletters, and {gallery.items.length} field photographs.
               </p>
-              <div className="mb-6">
-                <Button href="/gallery">View Our Impact Gallery</Button>
-              </div>
               <SliderArrows target={blogs} />
             </div>
             <div ref={blogs} className="scrollrow flex gap-5 overflow-x-auto pb-5">
@@ -732,32 +551,11 @@ export default function Home() {
                 );
               })}
             </div>
+            <div className="mt-8 flex justify-end">
+              <Button href="/gallery">View Our Impact Gallery</Button>
+            </div>
           </div>
         </section>
-
-        {/* 10. Circular 6-Photo Preview Strip linking to /gallery */}
-        <div className="wrap mb-20 grid grid-cols-3 gap-5 md:grid-cols-6">
-          {[
-            '/photos/library/img-1384.jpg',
-            '/photos/library/img-1388.jpg',
-            '/photos/library/img-1390.jpg',
-            '/photos/library/img-1392.jpg',
-            '/photos/library/img-1557.jpg',
-            '/photos/library/img-1563.jpg',
-          ].map((src, i) => (
-            <a
-              key={src}
-              href="/gallery"
-              aria-label={`Open full YOSA gallery (${i + 1})`}
-              className="group relative overflow-hidden rounded-full"
-            >
-              <img src={src} alt="YOSA community in action" className="aspect-square w-full object-cover transition group-hover:scale-110" />
-              <span className="absolute inset-0 grid place-items-center bg-orange/65 text-white opacity-0 transition group-hover:opacity-100">
-                <ExternalLink />
-              </span>
-            </a>
-          ))}
-        </div>
 
         {/* 11. Contact Us Component */}
         <section id="contact" className="section bg-[#f4f4f4]">
@@ -865,76 +663,7 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="relative bg-ink text-white">
-        <div className="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.1fr_.7fr_1.1fr_1.1fr]">
-          <div>
-            <img src="/brand/yosa-logo-white.svg" alt="YOSA" className="mb-6 w-40" />
-            <p className="mb-6 text-xs text-white/60">
-              Youth Opportunities South Africa, empowering learners in under-resourced schools through education, life skills, and community care.
-            </p>
-            <div className="flex gap-2">
-              {[Globe, Share2, ExternalLink].map((IconComp, i) => (
-                <a
-                  href={site.social[i]?.href || '#contact'}
-                  aria-label={['Facebook', 'Instagram', 'YouTube'][i]}
-                  key={i}
-                  className="rounded border border-white/20 p-2 hover:bg-orange"
-                >
-                  <IconComp size={15} />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h3 className="mb-6 text-xl font-bold">Quick Links</h3>
-            <div className="mb-6 h-0.5 w-16 bg-orange" />
-            {[
-              ['About Us', '#about'],
-              ['Our Programmes', '#causes'],
-              ['Leadership', '#leadership'],
-              ['Photo Gallery', '/gallery'],
-              ['Contact Us', '#contact'],
-            ].map(([t, h]) => (
-              <a href={h} key={t} className="mb-3 flex items-center gap-2 text-xs text-white/70 hover:text-orange">
-                <ArrowRight size={12} />
-                {t}
-              </a>
-            ))}
-          </div>
-
-          <div>
-            <h3 className="mb-6 text-xl font-bold">Registration</h3>
-            <div className="mb-6 h-0.5 w-16 bg-orange" />
-            <p className="text-xs text-white/70">Reg: {site.reg}</p>
-            <p className="mt-2 text-xs text-white/70">Sekwati Primary School, 752 Metlatoe Street, Molapo, Soweto, 1818</p>
-          </div>
-
-          <div>
-            <h3 className="mb-6 text-xl font-bold">Contact Us</h3>
-            <div className="mb-6 h-0.5 w-16 bg-orange" />
-            <a href="mailto:info@youthopportunitiessa.org" className="mb-3 flex items-center gap-2 text-xs">
-              <Mail size={14} />
-              info@youthopportunitiessa.org
-            </a>
-            <a href="tel:+27630712093" className="mb-3 flex items-center gap-2 text-xs">
-              <Phone size={14} />
-              +27 63 071 2093
-            </a>
-            <a href="tel:+27761186382" className="mb-5 flex items-center gap-2 text-xs">
-              <Phone size={14} />
-              +27 76 118 6382
-            </a>
-          </div>
-        </div>
-
-        <div className="bg-orange py-5">
-          <div className="wrap flex flex-wrap justify-between gap-3 text-[10px]">
-            <span>© {new Date().getFullYear()} Youth Opportunities South Africa (YOSA). All rights reserved.</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {notice && (
         <div
