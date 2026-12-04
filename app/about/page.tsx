@@ -289,14 +289,7 @@ export default function AboutPage() {
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-black/50" />
-          <svg
-            viewBox="0 0 180 260"
-            className="pointer-events-none absolute -left-4 top-1/2 h-56 w-40 -translate-y-1/2 text-orange opacity-90"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path d="M0,20 C45,10 90,45 120,90 C150,135 165,180 130,225 C95,260 35,245 0,220 Z" />
-          </svg>
+          
           <div className="wrap relative z-10 max-w-2xl">
             <div className="flex justify-center">
               <span className="eyebrow text-orange">Support Young Change Agents</span>

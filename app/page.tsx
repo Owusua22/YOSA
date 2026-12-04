@@ -156,6 +156,7 @@ export default function Home() {
   const [contactForm, setContactForm] = useState({ name: '', email: '', mobile: '' });
   const donations = useRef<HTMLDivElement | null>(null);
   const blogs = useRef<HTMLDivElement | null>(null);
+  const testsRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -466,17 +467,18 @@ export default function Home() {
         {/* 8. Testimonials */}
         <section className="section mt-5 overflow-hidden bg-[#f4f4f4]">
           <div className="wrap">
-            <div className="mx-auto mb-10 max-w-lg text-center">
-              <div className="flex justify-center">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+              <div className="max-w-lg">
                 <span className="eyebrow">Testimonials</span>
+                <h2 className="heading">What They Are Talking About YOSA</h2>
               </div>
-              <h2 className="heading">What They Are Talking About YOSA</h2>
+              <SliderArrows target={testsRef} />
             </div>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div ref={testsRef} className="scrollrow flex gap-6 overflow-x-auto pb-3">
               {testimonials
                 .filter((t) => !t.pending)
                 .map((t, n) => (
-                  <article key={n} className="rounded-xl bg-white p-7 shadow-sm">
+                  <article key={n} className="min-w-[300px] flex-1 rounded-xl bg-white p-7 shadow-sm md:min-w-[calc(50%-12px)]">
                     <div className="mb-5 flex gap-1 text-amber-500">
                       {[0, 1, 2, 3, 4].map((i) => (
                         <Star key={i} size={16} fill="currentColor" />
@@ -509,9 +511,6 @@ export default function Home() {
               <p className="mb-7 mt-5 text-sm text-gray-500">
                 Explore our annual reports, community newsletters, and {gallery.items.length} field photographs.
               </p>
-              <div className="mb-6">
-                <Button href="/gallery">View Our Impact Gallery</Button>
-              </div>
               <SliderArrows target={blogs} />
             </div>
             <div ref={blogs} className="scrollrow flex gap-5 overflow-x-auto pb-5">
@@ -556,32 +555,11 @@ export default function Home() {
                 );
               })}
             </div>
+            <div className="mt-8 flex justify-end">
+              <Button href="/gallery">View Our Impact Gallery</Button>
+            </div>
           </div>
         </section>
-
-        {/* 10. Circular 6-Photo Preview Strip linking to /gallery */}
-        <div className="wrap mb-20 grid grid-cols-3 gap-5 md:grid-cols-6">
-          {[
-            '/photos/library/img-1384.jpg',
-            '/photos/library/img-1388.jpg',
-            '/photos/library/img-1390.jpg',
-            '/photos/library/img-1392.jpg',
-            '/photos/library/img-1557.jpg',
-            '/photos/library/img-1563.jpg',
-          ].map((src, i) => (
-            <a
-              key={src}
-              href="/gallery"
-              aria-label={`Open full YOSA gallery (${i + 1})`}
-              className="group relative overflow-hidden rounded-full"
-            >
-              <img src={src} alt="YOSA community in action" className="aspect-square w-full object-cover transition group-hover:scale-110" />
-              <span className="absolute inset-0 grid place-items-center bg-orange/65 text-white opacity-0 transition group-hover:opacity-100">
-                <ExternalLink />
-              </span>
-            </a>
-          ))}
-        </div>
 
         {/* 11. Contact Us Component */}
         <section id="contact" className="section bg-[#f4f4f4]">

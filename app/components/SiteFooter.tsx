@@ -25,7 +25,7 @@ export function SiteFooter() {
         ))}
       </div>
 
-      <div className="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.1fr_.7fr_1.1fr_1.1fr]">
+      <div className="wrap grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-[1.1fr_.7fr_1.1fr_1.1fr]">
         <div>
           <img src="/brand/yosa-logo-white.svg" alt="YOSA" className="mb-6 w-40" />
           <p className="mb-6 text-xs text-white/60">
@@ -88,7 +88,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="bg-orange py-5">
+      <div className="bg-orange py-3">
         <div className="wrap flex flex-wrap justify-between gap-3 text-[10px]">
           <span>© {new Date().getFullYear()} Youth Opportunities South Africa (YOSA). All rights reserved.</span>
         </div>
