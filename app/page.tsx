@@ -439,18 +439,25 @@ export default function Home() {
         <div className="section bg-ink pattern">
           <div className="wrap grid grid-cols-2 gap-5 md:grid-cols-4">
             {[
-              [Users, '7,000+', 'People directly supported'],
-              [HandHeart, '10', 'Soweto junior & high schools'],
-              [Gift, '150', 'Children in after-school care'],
-              [Heart, '13', 'Child-headed households'],
-            ].map(([IconComp, n, t]: any) => (
+              [Users, '7,000+', 'People directly supported', '/photos/library/img-1384.jpg'],
+              [HandHeart, '10', 'Soweto junior & high schools', '/photos/library/img-1405.jpg'],
+              [Gift, '150', 'Children in after-school care', '/photos/library/img-1611.jpg'],
+              [Heart, '13', 'Child-headed households', '/photos/library/img-1692.jpg'],
+            ].map(([IconComp, n, t, bg]: any) => (
               <div
                 key={n}
-                className="flex aspect-square flex-col items-center justify-center rounded-full border border-white/20 p-4 text-white hover:border-orange hover:bg-orange/10"
+                className="group relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-full border border-white/20 p-4 text-white transition hover:border-orange"
               >
-                <IconComp size={42} strokeWidth={1.3} />
-                <strong className="my-4 font-heading text-4xl">{n}</strong>
-                <span className="text-center text-[11px]">{t}</span>
+                <img
+                  src={bg}
+                  alt=""
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition duration-300 group-hover:opacity-30"
+                />
+                <div className="relative z-10 flex flex-col items-center">
+                  <IconComp size={42} strokeWidth={1.3} />
+                  <strong className="my-4 font-heading text-4xl">{n}</strong>
+                  <span className="text-center text-[11px]">{t}</span>
+                </div>
               </div>
             ))}
           </div>
