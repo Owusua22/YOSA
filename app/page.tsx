@@ -404,36 +404,32 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. Support Learners Banner (Strictly Progress + Image, no Custom Donate Box) */}
-        <section id="donate" className="section">
-          <div className="wrap overflow-hidden rounded-3xl bg-orange p-6 md:p-10">
-            <div className="grid items-center gap-10 md:grid-cols-2">
-              <div className="overflow-hidden rounded-2xl">
-                <img
-                  src="/photos/careers-visit.jpg"
-                  alt="YOSA learners supported across partner schools"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-              </div>
-              <div className="text-white">
-                <div className="eyebrow text-white">Partner Impact</div>
-                <h2 className="heading text-white">Support Learners by Partnering With Us</h2>
-                <div className="mb-4 mt-10 h-1 rounded-full bg-white/30">
-                  <div className="relative h-full w-[78%] bg-white">
-                    <span className="absolute -right-3 -top-7 text-xs font-bold">78%</span>
-                    <span className="absolute -right-1 -top-1 size-3 rounded-full border-[3px] border-white bg-orange" />
-                  </div>
-                </div>
-                <div className="mb-8 flex justify-between text-xs font-semibold">
-                  <span>160+ University Acceptances</span>
-                  <span>10 Partner Schools</span>
-                </div>
-                <Button href="/contact" light>
-                  Partner With Us
-                </Button>
-              </div>
+        {/* 4. Support Learners Banner (Full-bleed photo + scalloped wave matching /about) */}
+        <section id="donate" className="relative overflow-hidden bg-ink py-28 text-center text-white">
+          <img
+            src="/photos/library/img-1611.jpg"
+            alt="YOSA learners"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-black/50" />
+          <div className="wrap relative z-10 max-w-2xl">
+            <div className="flex justify-center">
+              <span className="eyebrow text-orange">Support Young Change Agents</span>
+            </div>
+            <h2 className="heading text-white">Support Learners by Partnering With Us</h2>
+            <div className="mt-7">
+              <Button href="/contact">Partner With Us</Button>
             </div>
           </div>
+          <svg
+            viewBox="0 0 1440 48"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute bottom-0 left-0 h-8 w-full text-white"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0,48 L0,24 Q36,0 72,24 T144,24 T216,24 T288,24 T360,24 T432,24 T504,24 T576,24 T648,24 T720,24 T792,24 T864,24 T936,24 T1008,24 T1080,24 T1152,24 T1224,24 T1296,24 T1368,24 T1440,24 L1440,48 Z" />
+          </svg>
         </section>
 
         {/* 5. 4-Circle Reach Stats */}
